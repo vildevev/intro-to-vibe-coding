@@ -9,6 +9,11 @@ the AIs.
 
 ---
 
+**Prefer video?** Watch this chapter on
+[YouTube](https://www.youtube.com/shorts/zmiW8JLuozQ),
+[TikTok](https://www.tiktok.com/@vildevev/video/7717482022171675917) or
+[Instagram](https://www.instagram.com/p/Dgv_IxXxnNM/).
+
 ## 😱 The story
 
 Nora made a small app that locks your social apps until you've studied for
