@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find out which AI crawlers can read your site, decide which you want, and unlock the door if it's locked by accident. Then check whether you're in Common Crawl, the public copy of the web training sets use.">
+<title>Challenge 03: How the AIs Learn About You — SEO & GEO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23237A50'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23FFE86B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css?v=3">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5e824f8c303e4285b5124f2aa119da17"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true"></span>Intro to Vibe Coding</a>
+  <nav class="topnav">
+    <a href="../../../index.html#course-map">101</a>
+    <a href="../../../201/">201</a>
+    <a href="../../../301/">301</a>
+    <a href="../../../401/">401</a>
+    <a href="../../../seo-geo/">SEO & GEO</a>
+    <a href="../../../cheatsheet/">Cheat sheets</a>
+  </nav>
+</header>
+<main id="main">
+<div class="level-head gridbg">
+  <div class="level-num" aria-hidden="true">03</div>
+  <div class="level-meta">
+    <p class="level-chips"><span class="chip">Challenge 03</span><span class="chip">about 45 minutes</span></p>
+    <h1>How the AIs Learn About You</h1>
+    <p class="mission"><strong>Mission.</strong> Find out which AI crawlers can read your site, decide which you want, and unlock the door if it&#39;s locked by accident. Then check whether you&#39;re in Common Crawl, the public copy of the web training sets use.</p>
+  </div>
+</div>
+<div class="prose">
+<section class="sec sec-story"><h2>😱 The story</h2>
+<p>Sam repairs bikes and takes bookings on a one-page site called Spokeday. His
+<a href="../02-ask-the-ais/">Challenge 2</a> baseline was zero: no AI named him, not
+even for &quot;bike repair in [his town]&quot;. He assumed they hadn&#39;t noticed him yet.</p>
+<p>Then he read his robots.txt, the little file that tells crawlers where they
+may go. It said <code>Disallow: /</code> for everyone, left over from a template. And
+in Cloudflare, a &quot;block AI bots&quot; setting he&#39;d switched on because it sounded
+safe. A &quot;closed&quot; sign on the door and a bouncer turning the AIs away.</p>
+<p>Nothing here makes an AI name you. But a locked door makes the rest of this
+course pointless.</p>
+</section><section class="sec sec-learn"><h2>🧰 What you&#39;ll learn</h2>
+<ul>
+<li>The crawler names in robots.txt: which feed <strong>training data</strong> (slow,
+months) and which feed <strong>live search</strong> (faster, weeks)</li>
+<li>How a CDN like Cloudflare can block AI crawlers <strong>before</strong> robots.txt is read</li>
+<li>How to check whether your site is in the latest <strong>Common Crawl</strong></li>
+<li>Why you never write your own Wikipedia page, and what else doesn&#39;t help</li>
+</ul>
+</section><section class="sec sec-before"><h2>📋 Before you start</h2>
+<ul>
+<li><span class="cb" aria-hidden="true"></span>Your baseline spreadsheet from <a href="../02-ask-the-ais/">Challenge 2</a></li>
+<li><span class="cb" aria-hidden="true"></span>A login to wherever your site is built or hosted, and to Cloudflare if you use it</li>
+<li><span class="cb" aria-hidden="true"></span>Your AI coding assistant, if your site is code you or an AI wrote</li>
+</ul>
+<hr>
+</section><section class="sec"><h2>Part A — Two ways an AI learns about you (5 min)</h2>
+<p><strong>Training data</strong> is the model&#39;s memory: a huge copy of the web, read up to
+a <strong>cutoff date</strong>, then frozen. A printed encyclopedia: it learns nothing new
+until the next edition. Claude Opus 5.5 has a June 2026 cutoff and a system
+card dated September 22, 2026; GPT-6.2 Sol&#39;s cutoff is June 1, 2026
+(<a href="https://platform.claude.com/docs/en/models/overview">Anthropic</a>,
+<a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">OpenAI</a>). A new
+model is months behind the day it ships.</p>
+<p><strong>Live search</strong> is the model looking things up while it answers: a librarian
+checking today&#39;s shelves. But what it searches for, and which names it has
+in mind, come from training. Each route has its own crawlers.</p>
+</section><section class="sec"><h2>Part B — Meet the crawlers (10 min)</h2>
+<p>A crawler is a robot that visits websites and copies what it reads. Its
+<strong>token</strong> is the name robots.txt uses for it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Company</th>
+<th>Job</th>
+<th>Route</th>
+<th>Official doc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GPTBot</code></td>
+<td>OpenAI</td>
+<td>Collects pages that may train OpenAI&#39;s models</td>
+<td>Training</td>
+<td><a href="https://developers.openai.com/api/docs/bots">OpenAI</a></td>
+</tr>
+<tr>
+<td><code>OAI-SearchBot</code></td>
+<td>OpenAI</td>
+<td>Finds pages for ChatGPT search</td>
+<td>Search</td>
+<td><a href="https://developers.openai.com/api/docs/bots">OpenAI</a></td>
+</tr>
+<tr>
+<td><code>ChatGPT-User</code></td>
+<td>OpenAI</td>
+<td>Opens a page when a user&#39;s question needs it</td>
+<td>Search (on request)</td>
+<td><a href="https://developers.openai.com/api/docs/bots">OpenAI</a></td>
+</tr>
+<tr>
+<td><code>ClaudeBot</code></td>
+<td>Anthropic</td>
+<td>Collects pages that may train Anthropic&#39;s models</td>
+<td>Training</td>
+<td><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a></td>
+</tr>
+<tr>
+<td><code>Claude-SearchBot</code></td>
+<td>Anthropic</td>
+<td>Indexes pages for Claude&#39;s search</td>
+<td>Search</td>
+<td><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a></td>
+</tr>
+<tr>
+<td><code>Claude-User</code></td>
+<td>Anthropic</td>
+<td>Opens a page when a user&#39;s question needs it</td>
+<td>Search (on request)</td>
+<td><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a></td>
+</tr>
+<tr>
+<td><code>Google-Extended</code></td>
+<td>Google</td>
+<td>Not a crawler: a yes/no for training Google&#39;s models and grounding its AI products outside Search</td>
+<td>Training</td>
+<td><a href="https://developers.google.com/crawling/docs/google-extended">Google</a></td>
+</tr>
+<tr>
+<td><code>Googlebot</code></td>
+<td>Google</td>
+<td>Google Search, including AI Overviews and AI Mode</td>
+<td>Search</td>
+<td><a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls">Google</a></td>
+</tr>
+<tr>
+<td><code>PerplexityBot</code></td>
+<td>Perplexity</td>
+<td>Finds pages for Perplexity&#39;s answers</td>
+<td>Search</td>
+<td><a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers">Perplexity</a></td>
+</tr>
+<tr>
+<td><code>Bingbot</code></td>
+<td>Microsoft</td>
+<td>Bing search, the index behind Copilot</td>
+<td>Search</td>
+<td><a href="https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0">Bing</a></td>
+</tr>
+<tr>
+<td><code>CCBot</code></td>
+<td>Common Crawl</td>
+<td>Builds the free public web archive that many training sets start from</td>
+<td>Training</td>
+<td><a href="https://commoncrawl.org/ccbot">Common Crawl</a></td>
+</tr>
+<tr>
+<td><code>Applebot-Extended</code></td>
+<td>Apple</td>
+<td>Not a crawler: a yes/no for training Apple&#39;s models</td>
+<td>Training</td>
+<td><a href="https://support.apple.com/en-us/119829">Apple</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>OpenAI documents</strong> that blocking <code>OAI-SearchBot</code> keeps you out of ChatGPT
+search answers, and that for <code>ChatGPT-User</code> &quot;robots.txt rules may not apply&quot;.
+<strong>Google</strong> says <code>Google-Extended</code> doesn&#39;t affect Search, AI Overviews or AI
+Mode, but does cover grounding in its AI products outside Search (it doesn&#39;t
+list which; the Gemini app may be one). <strong>Apple</strong> says blocking
+<code>Applebot-Extended</code> doesn&#39;t remove you from its search; <strong>Perplexity</strong> says
+<code>PerplexityBot</code> isn&#39;t used for training. In short: training and search are
+separate doors.</p>
+</section><section class="sec"><h2>Part C — Read your robots.txt and decide (10 min)</h2>
+<p>Open <code>https://yoursite.com/robots.txt</code> in your browser. You might see:</p>
+<ol>
+<li><strong>&quot;Not found&quot;.</strong> No file, no rules: every crawler may read everything.</li>
+<li><strong><code>User-agent: *</code> then <code>Disallow: /</code>.</strong> Star = everyone, slash =
+everything. Sam&#39;s case: the whole site is closed.</li>
+<li><strong>A group naming a token above</strong>, with <code>Disallow: /</code>. That crawler is out.</li>
+</ol>
+<p>Now decide, on purpose, and write it in your notes:</p>
+<ul>
+<li><strong>Search crawlers</strong> (every &quot;Search&quot; row above): want to be named in AI
+answers? Let them in. This course assumes you do.</li>
+<li><strong>Training crawlers</strong> (every &quot;Training&quot; row): your call. Allowing lets
+future models learn from your pages. Blocking is legitimate; that
+company&#39;s future models just won&#39;t learn from your site.</li>
+</ul>
+<p>Let your AI assistant do the typing (prompts below). On a website builder,
+robots.txt and any &quot;block AI crawlers&quot; switch live in its settings.</p>
+</section><section class="sec"><h2>Part D — Check the bouncer at the door (5 min)</h2>
+<p>A CDN (often Cloudflare) sits in front of your site like a bouncer. It can
+turn crawlers away before they read robots.txt. On Cloudflare, check
+(<a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare docs</a>):</p>
+<ol>
+<li><strong>Security → Settings</strong>, filter by <em>Bot traffic</em>, then <strong>AI Crawler and
+Agent access policies</strong> (earlier called &quot;Block AI bots&quot;). Search, Agent
+and Training each have their own setting: check Search says <strong>Allow</strong>.</li>
+<li><strong>AI Crawl Control → Crawlers</strong>: an Allow or Block per crawler, with how
+often each visits (<a href="https://developers.cloudflare.com/ai-crawl-control/features/manage-ai-crawlers/">docs</a>).</li>
+</ol>
+<p>Defaults have changed over time: check, don&#39;t assume. Cloudflare can also
+write Disallow lines into your robots.txt (&quot;managed robots.txt&quot;), so it may
+hold rules you never wrote (<a href="https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/">docs</a>).</p>
+</section><section class="sec"><h2>Part E — Are you in Common Crawl? (10 min)</h2>
+<p>Common Crawl is a non-profit that copies a sample of the web about monthly
+and gives it away: a public library training sets are built from. GPT-3&#39;s
+paper says 60% of its training mix was filtered Common Crawl
+(<a href="https://arxiv.org/abs/2005.14165">paper</a>). That today&#39;s models still lean
+on it is <strong>widely believed, not documented</strong>.</p>
+<ol>
+<li>Open <a href="https://index.commoncrawl.org/">index.commoncrawl.org</a>.</li>
+<li>Under <strong>Crawl archive</strong>, pick the newest one (top of the list).</li>
+<li>Under <strong>URL pattern</strong>, type <code>*.yoursite.com</code> and press <strong>Search</strong>. It&#39;s
+often slow. Lines with your page addresses = you&#39;re in that crawl.</li>
+</ol>
+<p>Not in? Each crawl is a sample; small sites get missed. It finds pages by
+following links and by reading the sitemap in robots.txt. So allow <code>CCBot</code>
+(robots.txt <strong>and</strong> CDN), list your sitemap (<a href="../04-readable-site/">Challenge 4</a>),
+put your web address in your app-store listing, get listed in directories
+(<a href="../05-pages-ais-cite/">Challenge 5</a>), and check again after the next crawl.</p>
+</section><section class="sec"><h2>Part F — Wikipedia, Wikidata, and what doesn&#39;t help (5 min)</h2>
+<p>Wikipedia is in published training sets (GPT-3, LLaMA), so it&#39;s tempting.
+Don&#39;t write your own page. A company needs &quot;significant coverage in multiple
+reliable secondary sources that are independent of the subject&quot;
+(<a href="https://en.wikipedia.org/wiki/Wikipedia:Notability_(organizations_and_companies)">notability</a>).
+With a conflict of interest you suggest changes on the talk page instead
+(<a href="https://en.wikipedia.org/wiki/Wikipedia:Conflict_of_interest">guideline</a>),
+and paid editing must be disclosed. Wikidata, the database behind its facts,
+discourages items about your own company as self-promotion
+(<a href="https://www.wikidata.org/wiki/Wikidata:Self-promotion">essay</a>). Earn press
+and reviews; a page follows from those, or it doesn&#39;t.</p>
+<p>Also no help, or worse (Golden Rule 4: <strong>never fake it</strong>):</p>
+<ul>
+<li><strong>llms.txt as a shortcut.</strong> No AI company says it trains on it; Google says
+Search ignores it (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guide</a>).</li>
+<li><strong>Mass-produced or keyword-stuffed pages, bought links.</strong> Spam under
+<a href="https://developers.google.com/search/docs/essentials/spam-policies">Google&#39;s policies</a>.</li>
+<li><strong>Fake reviews.</strong> Illegal in the US under the FTC&#39;s rule, in force since
+October 21, 2024 (<a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">FTC</a>).</li>
+</ul>
+<p><strong>Nobody outside the companies knows</strong> which pages any current model trained
+on, how much one site counts, or when the next model is trained.</p>
+<hr>
+</section><section class="sec sec-prompts"><h2>🤖 Prompts worth stealing</h2>
+<pre><code>Read my robots.txt [paste it, or tell me the file]. Explain each rule
+in plain English. Then list which of these may read my site: OAI-SearchBot,
+ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Bingbot,
+Googlebot, GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot.
+</code></pre>
+<pre><code>Change my robots.txt so these may read the whole site: [your list].
+Keep any Disallow lines for private paths (like /admin). Add a
+Sitemap: line if I have a sitemap. Show me the before and after, and
+explain every change, before you save anything.
+</code></pre>
+<pre><code>My site is on [Cloudflare / Wix / Squarespace / Shopify / other]. Guide me
+click by click to its AI crawler or bot settings, and explain each option.
+</code></pre>
+</section><section class="sec sec-pass"><h2>✅ You passed when…</h2>
+<ul>
+<li><span class="cb" aria-hidden="true"></span>You&#39;ve read your live robots.txt and can explain every line</li>
+<li><span class="cb" aria-hidden="true"></span>You&#39;ve written down, per crawler, allow or block, and why</li>
+<li><span class="cb" aria-hidden="true"></span>Your search crawlers can get in: robots.txt <strong>and</strong> CDN settings checked</li>
+<li><span class="cb" aria-hidden="true"></span>You know whether your site is in the newest Common Crawl, and the date</li>
+<li><span class="cb" aria-hidden="true"></span>You can say why you won&#39;t write your own Wikipedia page</li>
+</ul>
+</section><section class="sec sec-jargon"><h2>📚 Jargon translator</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain English</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Crawler / bot</td>
+<td>A robot that visits websites and copies what it reads</td>
+</tr>
+<tr>
+<td>robots.txt</td>
+<td>The sign on your door telling each crawler where it may go</td>
+</tr>
+<tr>
+<td>Token / user agent</td>
+<td>The name a crawler answers to in robots.txt</td>
+</tr>
+<tr>
+<td>Training crawler</td>
+<td>Collects pages for future models: next edition of the encyclopedia</td>
+</tr>
+<tr>
+<td>Search crawler</td>
+<td>Fetches pages for answers now: the librarian checking today&#39;s shelves</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>A service in front of your site (like Cloudflare); the bouncer at the door</td>
+</tr>
+<tr>
+<td>Common Crawl</td>
+<td>A free public copy of the web, made about monthly; a source for training sets</td>
+</tr>
+<tr>
+<td>Notability</td>
+<td>Wikipedia&#39;s rule: independent sources must have written about you first</td>
+</tr>
+</tbody></table></div>
+</section><section class="sec sec-help"><h2>🆘 When it goes wrong</h2>
+<ul>
+<li><strong>robots.txt allows everything, but your CDN shows blocks.</strong> The bouncer
+wins: fix the CDN setting.</li>
+<li><strong>Your robots.txt changes keep disappearing.</strong> Something else writes the
+file (Cloudflare&#39;s managed robots.txt, or your builder). Change it there.</li>
+<li><strong>You only have an App Store page.</strong> Skip Parts C–D; make sure your
+listing links to a page you control (<a href="../04-readable-site/">Challenge 4</a>).</li>
+<li><strong>You blocked a crawler by mistake weeks ago.</strong> Unblock it now. Crawlers
+come back on their own, though it can take weeks. For Google and Bing,
+Search Console and Bing Webmaster Tools help (<a href="../04-readable-site/">Challenge 4</a>).</li>
+</ul>
+<div class="next-card"><p><strong>Next:</strong> <a href="../04-readable-site/">Challenge 4 — A Site Google and the AIs Can Read</a></p></div>
+</section>
+<nav class="pager">
+    <a class="prev" href="../../challenges/02-ask-the-ais/"><span>Previous</span><strong>Ask the AIs About You</strong></a>
+    <a class="next" href="../../challenges/04-readable-site/"><span>Next</span><strong>A Site Google and the AIs Can Read</strong></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <p>Intro to Vibe Coding — a course for people who have never written code, and never need to.</p>
+  <p>Questions, wins, or feedback? <a href="mailto:vildevev.business@gmail.com">vildevev.business@gmail.com</a> · or <a href="https://github.com/vildevev/intro-to-vibe-coding/discussions">post in Discussions</a></p>
+  <p>Built with vibe coding, obviously.</p>
+</footer>
+
+</body>
+</html>

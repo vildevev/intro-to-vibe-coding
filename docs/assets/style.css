@@ -718,6 +718,8 @@ body {
 /* ---------- small screens ---------- */
 
 @media (max-width: 780px) {
+  .topbar { flex-wrap: wrap; row-gap: 0.4rem; }
+  .topnav { flex-wrap: wrap; gap: 0.3rem 1rem; }
   .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
   .levels a { grid-template-columns: auto 1fr; }
   .lvl-time { grid-column: 2; justify-self: start; }

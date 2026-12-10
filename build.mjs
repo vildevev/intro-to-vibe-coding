@@ -81,6 +81,16 @@ const TRACKS = [
       homeMission: 'Sixteen patterns drilled to recognition speed: cues, templates you can rebuild under pressure, and a timed AI drill for every one.',
       nextEnd: ['../../../index.html', 'Course home'],
     }),
+  makeTrack('seo-geo',
+    ['01-reddit-karma', '02-ask-the-ais', '03-how-ais-learn', '04-readable-site',
+     '05-pages-ais-cite', '06-first-reddit-mention', '07-video', '08-capstone'],
+    {
+      titleSuffix: 'SEO & GEO',
+      homeTitle: 'SEO & GEO — Get Found by Google and the AIs',
+      homeChips: ['New course', 'No coding needed'],
+      homeMission: 'Get named when someone asks ChatGPT, Claude, Gemini, Perplexity or Copilot for a product like yours: measure where you stand, fix what the AIs read, and show up where they look.',
+      nextEnd: ['../../../seo-geo/', 'SEO & GEO course home'],
+    }),
 ];
 
 const trackByKey = Object.fromEntries(TRACKS.map((t) => [t.key, t]));
@@ -92,6 +102,7 @@ function navFor(rel) {
     ['201', `${rel}201/`],
     ['301', `${rel}301/`],
     ['401', `${rel}401/`],
+    ['SEO & GEO', `${rel}seo-geo/`],
     ['Cheat sheets', `${rel}cheatsheet/`],
   ];
 }
@@ -163,7 +174,7 @@ function page({ rel, title, description, body, scripts = [], nav }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${rel}assets/style.css?v=2">
+<link rel="stylesheet" href="${rel}assets/style.css?v=3">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5e824f8c303e4285b5124f2aa119da17"}'></script>
 </head>
 <body>

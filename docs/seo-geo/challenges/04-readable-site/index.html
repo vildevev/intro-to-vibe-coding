@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tell Google and Bing your site exists, check they've actually read it, and make every page say plainly what your thing is and who it's for, in one name and one sentence you use everywhere.">
+<title>Challenge 04: A Site Google and the AIs Can Read — SEO & GEO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23237A50'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23FFE86B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/style.css?v=3">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5e824f8c303e4285b5124f2aa119da17"}'></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true"></span>Intro to Vibe Coding</a>
+  <nav class="topnav">
+    <a href="../../../index.html#course-map">101</a>
+    <a href="../../../201/">201</a>
+    <a href="../../../301/">301</a>
+    <a href="../../../401/">401</a>
+    <a href="../../../seo-geo/">SEO & GEO</a>
+    <a href="../../../cheatsheet/">Cheat sheets</a>
+  </nav>
+</header>
+<main id="main">
+<div class="level-head gridbg">
+  <div class="level-num" aria-hidden="true">04</div>
+  <div class="level-meta">
+    <p class="level-chips"><span class="chip">Challenge 04</span><span class="chip">about 60 minutes</span></p>
+    <h1>A Site Google and the AIs Can Read</h1>
+    <p class="mission"><strong>Mission.</strong> Tell Google and Bing your site exists, check they&#39;ve actually read it, and make every page say plainly what your thing is and who it&#39;s for, in one name and one sentence you use everywhere.</p>
+  </div>
+</div>
+<div class="prose">
+<section class="sec sec-story"><h2>😱 The story</h2>
+<p>Ines makes Purlwise, a little app that counts rows for knitters. Her
+homepage was lovely: a photo of yarn and the headline &quot;Your craft, your
+rhythm&quot;. In Challenge 2, five AIs answered &quot;what&#39;s a good row counter app for
+knitting?&quot; with three bigger apps. None named Purlwise.</p>
+<p>When she searched Google for her own app&#39;s name, the homepage wasn&#39;t there.
+Nobody had ever told Google the site existed. And &quot;Your craft, your rhythm&quot;
+doesn&#39;t say <em>row counter</em>, <em>knitting</em> or <em>app</em>. Her App Store page said &quot;a
+knitting companion&quot;, her Instagram bio said &quot;yarn tools&quot;, a directory said &quot;a
+crochet tracker&quot;. Four descriptions, one small app. No wonder nothing knew
+what it was. This challenge is the plumbing everything after it leans on.</p>
+</section><section class="sec sec-learn"><h2>🧰 What you&#39;ll learn</h2>
+<ul>
+<li>How to introduce your site to Google (<strong>Search Console</strong>) and Bing
+(<strong>Bing Webmaster Tools</strong>), and why Bing matters for ChatGPT and Copilot</li>
+<li>What a <strong>sitemap</strong> is, and how to check a page is <strong>indexed</strong></li>
+<li>Golden Rule 2 in practice: <strong>one name, one sentence, everywhere</strong></li>
+<li>Page titles, descriptions and an FAQ that answer what buyers ask</li>
+<li><strong>Structured data</strong> that says who you are, tested with Google&#39;s own tool</li>
+<li>What <strong>llms.txt</strong> is, and why it&#39;s filed under &quot;unproven&quot; (so you can skip it)</li>
+</ul>
+</section><section class="sec sec-before"><h2>📋 Before you start</h2>
+<ul>
+<li><span class="cb" aria-hidden="true"></span>Your Challenge 2 baseline spreadsheet (the questions, and who got named)</li>
+<li><span class="cb" aria-hidden="true"></span>Your website, and access to wherever it&#39;s built (a site builder, or a project your AI assistant can edit)</li>
+<li><span class="cb" aria-hidden="true"></span>A Google account and a Microsoft account (both free)</li>
+<li><span class="cb" aria-hidden="true"></span>Links to your profiles: App Store or Google Play page, Instagram, TikTok, LinkedIn, YouTube</li>
+<li><span class="cb" aria-hidden="true"></span>Challenge 3 done, so you know the crawlers aren&#39;t blocked</li>
+</ul>
+<hr>
+</section><section class="sec"><h2>Part A — Introduce yourself to Google (15 min)</h2>
+<p><strong>Google Search Console</strong> is a free dashboard where Google tells you what it
+knows about your site. Think of it as a front desk: you prove the site is
+yours and hand over a map.</p>
+<ol>
+<li>Add your site at <a href="https://search.google.com/search-console">search.google.com/search-console</a>.
+A <strong>Domain</strong> property covers every version of your site but needs a line
+added where your web address is registered. A <strong>URL prefix</strong> property can
+be verified with a small tag on your homepage. Ask your AI assistant which
+is easier for your setup and let it walk you through it.</li>
+<li><strong>Submit your sitemap.</strong> A sitemap is a table of contents listing every
+page you want found. Most site builders make one at
+<code>yoursite.com/sitemap.xml</code>; open it in your browser to check. In Search
+Console go to <strong>Sitemaps</strong>, paste the address, press Submit.</li>
+<li><strong>Check your homepage is indexed</strong> (&quot;read and shelved by Google, so it
+<em>can</em> show up&quot;). Paste the address into the bar at the top of Search
+Console (that&#39;s <strong>URL Inspection</strong>). If it&#39;s not on Google, press
+<strong>Request indexing</strong>. Repeat for your two or three most important pages.</li>
+</ol>
+<p>Google can take days or weeks with a new site: normal (Golden Rule 6).</p>
+</section><section class="sec"><h2>Part B — Introduce yourself to Bing too (10 min)</h2>
+<p>Bing matters for AI answers more than its share of web searches suggests.
+<strong>Copilot:</strong> Microsoft documents that Copilot searches the web with Bing.
+<strong>ChatGPT:</strong> OpenAI&#39;s help pages say ChatGPT search &quot;sometimes partners with
+other search providers&quot; and link Microsoft&#39;s privacy statement for them.
+It&#39;s widely reported that this means Bing. How much ChatGPT leans on Bing
+next to its own crawler, nobody outside OpenAI knows.</p>
+<ol>
+<li>Sign in at <a href="https://www.bing.com/webmasters">bing.com/webmasters</a> and
+choose <strong>Import from Google Search Console</strong>. It copies your verified site
+and its sitemap, so you don&#39;t verify twice.</li>
+<li>Run Bing&#39;s <strong>URL Inspection</strong> on your homepage, as in Part A.</li>
+<li>Search <code>site:yoursite.com</code> on bing.com. Few or no pages is normal so far.</li>
+</ol>
+<blockquote>
+<p>💡 Bing&#39;s AI Performance report (in preview when this was written) shows
+which of your pages Copilot cites. Empty for now; look again in Challenge 8.</p>
+</blockquote>
+</section><section class="sec"><h2>Part C — One name, one sentence (10 min)</h2>
+<p>Write one sentence that says <strong>what it is, who it&#39;s for, and how it
+differs</strong>. Ines&#39;s:</p>
+<blockquote>
+<p>Purlwise is a row counter app for knitters that keeps a separate count
+for every project, even offline.</p>
+</blockquote>
+<p>Not clever. <em>Findable.</em> Borrow the words from your Challenge 2 questions.
+Add a tab called <strong>One story</strong> to your spreadsheet. List every place your
+product is described (homepage, About page, App Store and Google Play,
+social bios, directories) and paste what each says today. Mark each one that
+doesn&#39;t use your exact name and sentence, and fix them this week.</p>
+<p>How sure is this? Google documents that it uses structured data (Part E) to
+tell organizations apart. That one consistent description helps an AI
+<em>remember</em> you correctly is widely believed, not proven: no AI company has
+published evidence about specific brands.</p>
+</section><section class="sec"><h2>Part D — Titles, descriptions and an FAQ (10 min)</h2>
+<p>Every page has a <strong>title</strong> (the blue link in search results) and usually a
+<strong>meta description</strong> (the grey text under it): the label on the jar. &quot;Home&quot;
+and &quot;Welcome!&quot; are empty jars. Have your AI rewrite them (prompts below) to
+say what the page offers and who it&#39;s for. Google documents that it sometimes
+rewrites titles and snippets, so a clear label is a strong hint, not a
+guarantee.</p>
+<p>Then an <strong>FAQ page</strong>: the buyer questions from your baseline plus a few real
+customers ask (&quot;Is it free?&quot;, &quot;Does it work for crochet?&quot;). Answer each in
+one or two plain sentences first, as normal text, not inside images. Google&#39;s
+guide to its AI features asks for useful content people want; Microsoft&#39;s
+guidance for Copilot asks for direct answers and clear structure in the page
+text. You don&#39;t need special FAQ markup: Google stopped showing FAQ rich
+results in 2026.</p>
+</section><section class="sec"><h2>Part E — Structured data, tested (10 min)</h2>
+<p><strong>Structured data</strong> (written in a format called <strong>JSON-LD</strong>) is a hidden
+label for machines, like the barcode on a book: the cover is for people, the
+barcode is for the till. Add <strong>Organization</strong> data to your homepage: name,
+website, logo, your one sentence, and <strong>sameAs</strong>, a list of your official
+profiles (App Store, Google Play, LinkedIn, Instagram, YouTube). Google
+documents that it uses this to understand and tell apart organizations.</p>
+<p>Apps can use <strong>SoftwareApplication</strong> instead, but Google documents that it
+needs ratings or reviews to show it. No real ratings on your page? Stick to
+Organization, and never invent ratings. Then test: open Google&#39;s <a href="https://search.google.com/test/rich-results">Rich Results Test</a>,
+paste your homepage address, run it. You want your item detected with <strong>no
+errors</strong> (warnings about optional fields are fine). Be honest about what this
+does: it helps search engines. No AI company says it uses this markup for
+training.</p>
+</section><section class="sec"><h2>Part F — llms.txt, honestly (5 min)</h2>
+<p><strong>llms.txt</strong> is a plain-text summary of your site for AI tools, at
+<code>yoursite.com/llms.txt</code>. It&#39;s a 2024 proposal, not a standard. Google says
+Google Search ignores it, so it neither helps nor harms there; in 2025 a
+Google search advocate said no AI system used it. No AI company says it reads
+it for training. Our advice: <strong>skip it</strong> unless your hosting logs show AI
+tools asking for <code>/llms.txt</code>. If you add one, keep it to your one sentence
+and links to your main pages, and don&#39;t expect a measurable change.</p>
+<hr>
+</section><section class="sec sec-prompts"><h2>🤖 Prompts worth stealing</h2>
+<pre><code>Check my site for a sitemap: open /sitemap.xml and robots.txt and tell me
+whether a sitemap exists, lists all my main pages, and is named in
+robots.txt. Explain any fix in plain English before changing anything.
+</code></pre>
+<pre><code>My one-sentence description: [paste it]. For each main page, show me the
+current title and meta description, then suggest new ones that say plainly
+what the page offers and who it&#39;s for, short enough not to be cut off in
+search results. Don&#39;t change anything until I pick.
+</code></pre>
+<pre><code>Build an FAQ page from these questions: [paste them]. Answer each in one
+or two plain sentences first, then detail. Use only facts I give you and
+ask me when you don&#39;t know. Normal text, no images, no FAQ markup.
+</code></pre>
+<pre><code>Add Organization structured data (JSON-LD) to my homepage only. Name:
+[name]. URL: [site]. Logo: [logo address]. Description: [my one sentence,
+exactly]. sameAs: [profile links]. It must match what the page visibly
+says. Then tell me how to check it in Google&#39;s Rich Results Test.
+</code></pre>
+</section><section class="sec sec-pass"><h2>✅ You passed when…</h2>
+<ul>
+<li><span class="cb" aria-hidden="true"></span>Your site is verified in Google Search Console and Bing Webmaster Tools, with the sitemap submitted in both</li>
+<li><span class="cb" aria-hidden="true"></span>URL Inspection shows your homepage is indexed, or you&#39;ve requested it</li>
+<li><span class="cb" aria-hidden="true"></span>Your one sentence is written, and your <strong>One story</strong> tab lists every place it belongs</li>
+<li><span class="cb" aria-hidden="true"></span>Your main pages have titles and descriptions that say what and who</li>
+<li><span class="cb" aria-hidden="true"></span>An FAQ page answers your baseline questions in plain text</li>
+<li><span class="cb" aria-hidden="true"></span>The Rich Results Test finds your Organization data with no errors</li>
+</ul>
+</section><section class="sec sec-jargon"><h2>📚 Jargon translator</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain English</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search Console</td>
+<td>Google&#39;s free front desk for site owners: what it has read, and what went wrong</td>
+</tr>
+<tr>
+<td>Bing Webmaster Tools</td>
+<td>Microsoft&#39;s front desk. Bing feeds Copilot, and reportedly ChatGPT search</td>
+</tr>
+<tr>
+<td>Sitemap</td>
+<td>A table of contents listing every page you want found</td>
+</tr>
+<tr>
+<td>Indexed / URL Inspection</td>
+<td>Read and shelved by a search engine / asking it &quot;have you read this page?&quot;</td>
+</tr>
+<tr>
+<td>Title / meta description</td>
+<td>The label on the jar: the blue link and grey text in search results</td>
+</tr>
+<tr>
+<td>Structured data / JSON-LD</td>
+<td>A barcode on your page: invisible to people, read by machines</td>
+</tr>
+<tr>
+<td>sameAs</td>
+<td>The part of the barcode saying &quot;these profiles elsewhere are also us&quot;</td>
+</tr>
+<tr>
+<td>llms.txt</td>
+<td>A proposed summary file for AI tools. Unproven; Google Search ignores it</td>
+</tr>
+</tbody></table></div>
+</section><section class="sec sec-help"><h2>🆘 When it goes wrong</h2>
+<ul>
+<li><strong>Verification fails.</strong> Changes where your address is registered can take
+hours to spread. Wait, or switch to a URL prefix property and the homepage
+tag. Ask: <em>&quot;Search Console can&#39;t verify my site. Check whether the tag is
+on the live homepage, then explain the next step.&quot;</em></li>
+<li><strong>&quot;Couldn&#39;t fetch&quot; on your sitemap.</strong> Open its address in your browser. An
+error page means it doesn&#39;t exist yet: ask your AI to create one, or find
+the sitemap setting in your site builder.</li>
+<li><strong>&quot;Discovered, currently not indexed.&quot;</strong> Google knows the page but hasn&#39;t
+read it yet, common for new sites. Request indexing once and wait two to
+four weeks; pressing the button daily doesn&#39;t help.</li>
+<li><strong>Rich Results Test says &quot;No items detected&quot;.</strong> The markup isn&#39;t live yet
+or is on another page. Ask your AI where it put it.</li>
+<li><strong>Your site builder won&#39;t let you edit code.</strong> Most have a &quot;custom code&quot;
+or &quot;header code&quot; setting. Ask: <em>&quot;My site is on [builder]. Where do I paste
+structured data and change page titles?&quot;</em></li>
+</ul>
+<div class="next-card"><p><strong>Next:</strong> <a href="../05-pages-ais-cite/">Challenge 5 — Get Onto the Pages the AIs Cite</a></p></div>
+</section>
+<nav class="pager">
+    <a class="prev" href="../../challenges/03-how-ais-learn/"><span>Previous</span><strong>How the AIs Learn About You</strong></a>
+    <a class="next" href="../../challenges/05-pages-ais-cite/"><span>Next</span><strong>Get Onto the Pages the AIs Cite</strong></a>
+  </nav>
+</div>
+</main>
+<footer class="foot">
+  <p>Intro to Vibe Coding — a course for people who have never written code, and never need to.</p>
+  <p>Questions, wins, or feedback? <a href="mailto:vildevev.business@gmail.com">vildevev.business@gmail.com</a> · or <a href="https://github.com/vildevev/intro-to-vibe-coding/discussions">post in Discussions</a></p>
+  <p>Built with vibe coding, obviously.</p>
+</footer>
+
+</body>
+</html>
